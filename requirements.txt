@@ -1,0 +1,12 @@
+# Python requirements for DDoS Attack Detection, Mitigation, and Visualization
+# Note: Mininet and Open vSwitch require Linux system packages (apt install mininet openvswitch-switch).
+# Note: Legacy 'ryu' does not build on Python 3.12+; 'os-ken' is the maintained OpenFlow 1.3 controller fork.
+
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+matplotlib>=3.8.0
+pillow>=10.0.0
+imageio>=2.34.0
+imageio-ffmpeg>=0.5.1
+os-ken>=3.0.0

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDoS Attack Detection &amp; Mitigation Video</title>
+  <style>
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a; color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; padding: 24px;
+    }
+    .card {
+      max-width: 1120px; width: 100%; background: #1e293b;
+      border: 1px solid #334155; border-radius: 12px; padding: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.35rem; }
+    p { margin: 0 0 16px; color: #cbd5e1; font-size: 0.95rem; }
+    video { width: 100%; border-radius: 8px; background: #000; border: 1px solid #475569; }
+    .chapters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      background: #0f172a; color: #e2e8f0; border: 1px solid #475569;
+      border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 600;
+    }
+    button:hover { border-color: #38bdf8; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>SDN DDoS Attack Detection &amp; Mitigation — Working Demo</h1>
+    <p>Mininet Topology (s1–s6, h1–h18) + Ryu OpenFlow 1.3 Controller + Random Forest Classifier + Port-Blocking Mitigation</p>
+    <video id="demoVideo" controls autoplay loop>
+      <source src="ddos_mitigation_demo.mp4" type="video/mp4" />
+      Your browser does not support HTML5 MP4 video playback.
+    </video>
+    <div class="chapters">
+      <button onclick="jump(0)">00s: Normal Baseline</button>
+      <button onclick="jump(5)">05s: DDoS Flood Attack</button>
+      <button onclick="jump(10)">10s: ML Detection (Random Forest)</button>
+      <button onclick="jump(14)">14s: OpenFlow Port Block Mitigation</button>
+    </div>
+  </div>
+  <script>
+    function jump(sec) {
+      const v = document.getElementById('demoVideo');
+      v.currentTime = sec;
+      v.play();
+    }
+  </script>
+</body>
+</html>
